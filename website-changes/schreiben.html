@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schreiben — Deutsch Lernen</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04080f;--surface:#080e1a;--surface2:#0c1322;--surface3:#101828;
+  --border:rgba(255,255,255,.055);--gold:#f5c842;--gold2:#e0a820;
+  --teal:#2dd4bf;--rose:#fb7185;--indigo:#818cf8;--emerald:#34d399;
+  --orange:#fb923c;--muted:#64748b;--sub:#94a3b8;--text:#f0f4f8;
+}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 0% 0%,rgba(245,200,66,.055),transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%,rgba(45,212,191,.045),transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 50%,rgba(129,140,248,.025),transparent 60%);}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.008) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.008) 1px,transparent 1px);
+  background-size:52px 52px;}
+.wrap{max-width:920px;margin:auto;padding:1.6rem 1.4rem 4rem;position:relative;z-index:1;}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;gap:1rem;flex-wrap:wrap;
+  background:rgba(8,14,26,.8);border:1px solid var(--border);border-radius:18px;padding:.9rem 1.4rem;
+  backdrop-filter:blur(24px);box-shadow:0 4px 32px rgba(0,0,0,.4);position:sticky;top:16px;z-index:100;}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(245,200,66,.18),rgba(45,212,191,.1));
+  border:1px solid rgba(245,200,66,.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  box-shadow:0 0 18px rgba(245,200,66,.12);flex-shrink:0;}
+.logo-text h1{font-size:1.55rem;font-weight:800;background:linear-gradient(135deg,#f5c842,#2dd4bf);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px;}
+.logo-text p{font-size:10px;color:var(--muted);margin-top:1px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.nav-links{display:flex;gap:6px;}
+.nav-link{padding:.4rem .9rem;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;transition:.2s;border:1px solid transparent;}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.05);color:var(--text);border-color:var(--border);}
+.user-section{display:flex;align-items:center;gap:10px;}
+.user-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,rgba(245,200,66,.15),rgba(45,212,191,.15));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;overflow:hidden;
+  border:2px solid rgba(245,200,66,.3);cursor:pointer;flex-shrink:0;transition:.2s;box-shadow:0 0 14px rgba(245,200,66,.1);}
+.user-avatar:hover{border-color:var(--gold);}
+.user-avatar img{width:100%;height:100%;object-fit:cover;}
+.user-name{font-size:13.5px;font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btn-logout{border:1px solid rgba(251,113,133,.2);background:rgba(251,113,133,.07);color:var(--rose);
+  padding:.4rem .9rem;border-radius:10px;cursor:pointer;font-weight:600;font-family:'Outfit',sans-serif;font-size:12.5px;transition:.2s;}
+.btn-logout:hover{background:rgba(251,113,133,.15);border-color:var(--rose);}
+
+/* ─── PAGE HEADER ─── */
+.page-head{text-align:center;margin:1rem 0 1.6rem;}
+.page-head h2{font-size:1.7rem;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(135deg,#f5c842,#2dd4bf);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.page-head p{font-size:13px;color:var(--sub);margin-top:.3rem;font-family:'Noto Sans Bengali',sans-serif;}
+
+/* ─── LEVEL SELECTOR ─── */
+.level-row{display:flex;justify-content:center;gap:7px;margin-bottom:1.6rem;flex-wrap:wrap;}
+.level-pill{padding:.5rem 1.1rem;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface2);color:var(--muted);transition:.2s;font-family:'JetBrains Mono',monospace;}
+.level-pill.active{background:linear-gradient(135deg,rgba(245,200,66,.16),rgba(45,212,191,.08));
+  color:var(--gold);border-color:rgba(245,200,66,.3);}
+
+/* ─── WRITING CARD ─── */
+.write-card{background:var(--surface2);border:1px solid var(--border);border-radius:22px;
+  padding:1.6rem;position:relative;overflow:hidden;margin-bottom:1.6rem;}
+.write-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#f5c842 30%,#2dd4bf 70%,transparent);}
+.prompt-box{background:rgba(245,200,66,.05);border:1px solid rgba(245,200,66,.15);border-radius:14px;
+  padding:.9rem 1.1rem;margin-bottom:1.1rem;display:flex;align-items:flex-start;gap:10px;}
+.prompt-icon{font-size:1.2rem;flex-shrink:0;}
+.prompt-text{font-size:13px;color:var(--sub);line-height:1.6;font-family:'Noto Sans Bengali',sans-serif;}
+.prompt-text b{color:var(--gold);}
+.btn-newprompt{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;
+  padding:3px 9px;font-size:10.5px;cursor:pointer;margin-left:auto;flex-shrink:0;font-family:'Outfit',sans-serif;transition:.2s;}
+.btn-newprompt:hover{border-color:rgba(245,200,66,.3);color:var(--gold);}
+
+textarea#write-input{
+  width:100%;min-height:180px;background:var(--surface3);border:1px solid var(--border);
+  border-radius:14px;padding:1rem 1.1rem;color:var(--text);font-family:'Outfit',sans-serif;
+  font-size:14.5px;line-height:1.7;resize:vertical;outline:none;transition:.2s;}
+textarea#write-input:focus{border-color:rgba(245,200,66,.35);box-shadow:0 0 0 3px rgba(245,200,66,.06);}
+textarea#write-input::placeholder{color:#3a4456;}
+
+.write-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;flex-wrap:wrap;gap:10px;}
+.char-count{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.char-count.warn{color:var(--orange);}
+.char-count.over{color:var(--rose);}
+.btn-submit{background:linear-gradient(135deg,#f5c842,#e0a820);color:#000;border:none;
+  padding:.75rem 1.6rem;border-radius:13px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:800;
+  cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,200,66,.3);}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── ERROR BANNER ─── */
+.err-banner{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.25);color:var(--rose);
+  border-radius:12px;padding:.8rem 1.1rem;margin-bottom:1.4rem;font-size:13px;display:none;
+  font-family:'Noto Sans Bengali',sans-serif;line-height:1.6;}
+.err-banner.show{display:block;}
+
+/* ─── FEEDBACK RESULT ─── */
+.feedback-wrap{display:none;}
+.feedback-wrap.show{display:block;animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+.score-card{background:var(--surface2);border:1px solid var(--border);border-radius:20px;
+  padding:1.4rem 1.6rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;}
+.score-ring{width:78px;height:78px;border-radius:50%;flex-shrink:0;position:relative;
+  display:flex;align-items:center;justify-content:center;}
+.score-ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.score-ring-val{font-size:1.3rem;font-weight:800;font-family:'JetBrains Mono',monospace;position:relative;z-index:1;}
+.score-info{flex:1;min-width:180px;}
+.score-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;margin-bottom:3px;}
+.score-feedback{font-size:13.5px;color:var(--sub);line-height:1.65;font-family:'Noto Sans Bengali',sans-serif;}
+.level-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:3px 10px;
+  border-radius:20px;margin-top:.5rem;font-family:'JetBrains Mono',monospace;}
+.level-tag.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:var(--emerald);}
+.level-tag.warn{background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.25);color:var(--orange);}
+
+/* ─── CORRECTED TEXT ─── */
+.section-block{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:1.3rem 1.5rem;margin-bottom:1.2rem;}
+.section-title{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:8px;letter-spacing:1.2px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+.corrected-text{font-size:14.5px;line-height:1.8;color:var(--text);padding:.9rem 1.1rem;
+  background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.15);border-radius:12px;}
+
+/* ─── ERROR LIST ─── */
+.error-list{display:flex;flex-direction:column;gap:10px;}
+.error-item{background:rgba(251,113,133,.04);border:1px solid rgba(251,113,133,.15);border-radius:12px;padding:.85rem 1rem;}
+.error-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.4rem;}
+.error-wrong{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--rose);text-decoration:line-through;}
+.error-arrow{color:var(--muted);font-size:12px;}
+.error-right{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--emerald);font-weight:700;}
+.error-explain{font-size:12.5px;color:var(--sub);line-height:1.6;font-family:'Noto Sans Bengali',sans-serif;}
+.no-errors{text-align:center;padding:1.4rem;color:var(--emerald);font-size:13.5px;font-family:'Noto Sans Bengali',sans-serif;}
+
+/* ─── XP EARNED BANNER ─── */
+.xp-earned{background:linear-gradient(135deg,rgba(245,200,66,.1),rgba(45,212,191,.06));
+  border:1px solid rgba(245,200,66,.25);border-radius:16px;padding:1rem 1.3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.xp-earned-left{display:flex;align-items:center;gap:10px;}
+.xp-earned-icon{font-size:1.5rem;}
+.xp-earned-text{font-size:13.5px;font-weight:700;}
+.xp-earned-amount{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:var(--gold);}
+.btn-again{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--sub);
+  padding:.55rem 1.1rem;border-radius:11px;cursor:pointer;font-size:12.5px;font-weight:600;
+  font-family:'Outfit',sans-serif;transition:.2s;}
+.btn-again:hover{background:rgba(255,255,255,.09);color:var(--text);}
+
+/* ─── HISTORY ─── */
+.section-title-page{font-size:11px;font-weight:700;color:var(--muted);margin:2rem 0 .9rem;
+  display:flex;align-items:center;gap:10px;letter-spacing:1.5px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+.section-title-page::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05);}
+.history-list{display:flex;flex-direction:column;gap:8px;}
+.hist-row{background:var(--surface2);border:1px solid var(--border);border-radius:14px;
+  padding:.85rem 1.1rem;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s;}
+.hist-row:hover{border-color:rgba(245,200,66,.18);transform:translateX(3px);}
+.hist-score-badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.hist-text{flex:1;min-width:0;}
+.hist-snippet{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hist-date{font-size:11px;color:var(--muted);margin-top:1px;font-family:'JetBrains Mono',monospace;}
+.hist-level-badge{font-size:9.5px;padding:2px 8px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--sub);flex-shrink:0;}
+.no-data{text-align:center;padding:2rem;color:#2a3545;font-size:13px;font-family:'Noto Sans Bengali',sans-serif;}
+
+@media(max-width:600px){
+  .topbar{flex-direction:column;align-items:flex-start;}
+  .nav-links{display:none;}
+  .wrap{padding:1rem .9rem 2rem;}
+  .write-card{padding:1.2rem;}
+  .score-card{flex-direction:column;text-align:center;}
+}
+</style>
+<link href="/css/user-menu.css" rel="stylesheet">
+<style>.user-section,#nav-avatar,#nav-name,#btn-logout,#btn-logout-top{display:none!important}</style>
+<link href="/css/bottom-nav.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/modern-redesign.css">
+<link rel="stylesheet" href="/css/motion-system.css">
+</head>
+<body class="modern-theme">
+
+<div class="wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">🇩🇪</div>
+      <div class="logo-text">
+        <h1>Deutsch Lernen</h1>
+        <p>GERMAN LEARNING PLATFORM · A1 TO C2</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Home</a>
+        <a href="lernreise.html" class="nav-link">Journey</a>
+        <a href="vokabelquiz.html" class="nav-link">Quiz</a>
+        <a href="grammatik.html" class="nav-link">Grammatik</a>
+        <a href="schreiben.html" class="nav-link active">Schreiben</a>
+        <a href="rangliste.html" class="nav-link">Rangliste</a>
+      </nav>
+      <div class="user-section">
+        <div id="user-menu-container"></div>
+      <div class="user-avatar" id="nav-avatar" onclick="location.href='mein-profil.html'">👤</div>
+        <div class="user-name" id="nav-name">লোড হচ্ছে...</div>
+        <button class="btn-logout" id="btn-logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-head">
+    <h2>✍️ Schreiben — Writing Lab</h2>
+    <p>German-এ লিখুন, AI আপনাকে বাংলায় feedback দেবে</p>
+  </div>
+
+  <!-- LEVEL SELECTOR -->
+  <div class="level-row" id="level-row">
+    <div class="level-pill active" data-level="A1">A1</div>
+    <div class="level-pill" data-level="A2">A2</div>
+    <div class="level-pill" data-level="B1">B1</div>
+    <div class="level-pill" data-level="B2">B2</div>
+    <div class="level-pill" data-level="C1">C1</div>
+    <div class="level-pill" data-level="C2">C2</div>
+  </div>
+
+  <!-- WRITING CARD -->
+  <div class="write-card">
+    <div class="prompt-box">
+      <span class="prompt-icon">💡</span>
+      <span class="prompt-text" id="prompt-text">নিজের সম্পর্কে ৩-৪টি বাক্যে German-এ লিখুন। <b>(Beispiel: Ich heiße...)</b></span>
+      <button class="btn-newprompt" id="btn-newprompt">🔄 নতুন Prompt</button>
+    </div>
+
+    <textarea id="write-input" placeholder="এখানে German-এ লিখুন... (Hier auf Deutsch schreiben...)"></textarea>
+
+    <div class="write-foot">
+      <span class="char-count" id="char-count">0 / 3000 অক্ষর</span>
+      <button class="btn-submit" id="btn-submit">
+        <span id="submit-icon">✨</span>
+        <span id="submit-text">Feedback পান</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ERROR BANNER -->
+  <div class="err-banner" id="err-banner"></div>
+
+  <!-- FEEDBACK RESULT -->
+  <div class="feedback-wrap" id="feedback-wrap">
+
+    <div class="score-card">
+      <div class="score-ring" id="score-ring">
+        <svg width="78" height="78" viewBox="0 0 78 78">
+          <circle cx="39" cy="39" r="34" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+          <circle id="score-ring-fill" cx="39" cy="39" r="34" fill="none" stroke="#f5c842" stroke-width="7"
+                  stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+        </svg>
+        <span class="score-ring-val" id="score-val">0</span>
+      </div>
+      <div class="score-info">
+        <div class="score-label">Overall Score</div>
+        <div class="score-feedback" id="overall-feedback"></div>
+        <span class="level-tag" id="level-appropriate-tag"></span>
+      </div>
+    </div>
+
+    <div class="xp-earned" id="xp-earned-banner">
+      <div class="xp-earned-left">
+        <span class="xp-earned-icon">⚡</span>
+        <span class="xp-earned-text">XP অর্জিত হয়েছে!</span>
+      </div>
+      <span class="xp-earned-amount" id="xp-earned-amount">+30 XP</span>
+    </div>
+
+    <div class="section-block">
+      <div class="section-title">✅ সঠিক Version</div>
+      <div class="corrected-text" id="corrected-text"></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-title">🔍 ভুলগুলো ও ব্যাখ্যা</div>
+      <div class="error-list" id="error-list"></div>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn-again" id="btn-write-again">✍️ আবার লিখুন</button>
+    </div>
+
+  </div>
+
+  <!-- HISTORY -->
+  <div class="section-title-page">📜 আগের লেখাগুলো</div>
+  <div class="history-list" id="history-list">
+    <div class="no-data">এখনো কোনো লেখা জমা দেননি।</div>
+  </div>
+
+</div><!-- end .wrap -->
+
+<script type="module">
+import {
+  auth, db, requireAuth, signOut,
+  doc, getDoc, updateDoc, addDoc,
+  collection, query, where, orderBy, limit, getDocs,
+  serverTimestamp, increment,
+} from "./js/firebase-config.js";
+import { requirePlan } from "./js/plan-gate.js";
+
+let meUID = null;
+let currentLevel = "A1";
+let lastFeedback = null;
+
+/* ── WRITING PROMPTS BY LEVEL ── */
+const PROMPTS = {
+  A1: [
+    "নিজের সম্পর্কে ৩-৪টি বাক্যে লিখুন। (নাম, বয়স, কোথা থেকে)",
+    "আপনার পরিবার সম্পর্কে ৩টি বাক্য লিখুন।",
+    "আপনার প্রিয় খাবার নিয়ে ২-৩টি বাক্য লিখুন।",
+  ],
+  A2: [
+    "গতকাল আপনি কী করেছিলেন, ৪-৫টি বাক্যে লিখুন (Perfekt ব্যবহার করুন)।",
+    "আপনার শহর সম্পর্কে একটি ছোট paragraph লিখুন।",
+    "একটি দোকানে কেনাকাটার dialogue কল্পনা করে লিখুন।",
+  ],
+  B1: [
+    "প্রযুক্তি নিয়ে আপনার মতামত দিয়ে একটি paragraph লিখুন।",
+    "একটি formal email লিখুন কোনো অভিযোগ জানিয়ে।",
+    "আপনার শেষ ছুটি কেমন কেটেছিল তা বর্ণনা করুন।",
+  ],
+  B2: [
+    "Social media-এর ভালো-মন্দ দিক নিয়ে একটি argumentative paragraph লিখুন।",
+    "একটি কাল্পনিক পরিস্থিতি বর্ণনা করুন (Konjunktiv II ব্যবহার করে): 'Wenn ich reich wäre...'",
+    "Climate change নিয়ে আপনার মতামত লিখুন।",
+  ],
+  C1: [
+    "একটি বর্তমান বিশ্ব সমস্যা নিয়ে বিশ্লেষণাত্মক লেখা লিখুন।",
+    "Formal register ব্যবহার করে একটি business proposal লিখুন।",
+    "একটি বিতর্কিত বিষয়ে দুই পক্ষের যুক্তি তুলে ধরুন।",
+  ],
+  C2: [
+    "একটি দার্শনিক প্রশ্ন নিয়ে গভীর analysis লিখুন।",
+    "একটি ছোট গল্প বা কবিতা লিখুন German-এ।",
+    "Academic style-এ একটি গবেষণা প্রশ্নের ভূমিকা লিখুন।",
+  ],
+};
+
+/* ── XP REWARD BY LEVEL ── */
+const XP_REWARD = { A1:30, A2:35, B1:40, B2:45, C1:50, C2:60 };
+
+function pickPrompt() {
+  const list = PROMPTS[currentLevel];
+  const idx = Math.floor(Math.random() * list.length);
+  document.getElementById("prompt-text").innerHTML =
+    list[idx] + ` <b>(${currentLevel})</b>`;
+}
+
+/* ── LEVEL SELECTOR ── */
+document.querySelectorAll(".level-pill").forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll(".level-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    currentLevel = pill.dataset.level;
+    pickPrompt();
+  };
+});
+document.getElementById("btn-newprompt").onclick = pickPrompt;
+
+/* ── CHAR COUNT ── */
+const textarea = document.getElementById("write-input");
+const charCount = document.getElementById("char-count");
+textarea.addEventListener("input", () => {
+  const len = textarea.value.length;
+  charCount.textContent = `${len} / 3000 অক্ষর`;
+  charCount.classList.toggle("warn", len > 2500 && len <= 3000);
+  charCount.classList.toggle("over", len > 3000);
+});
+
+/* ── ERROR BANNER ── */
+function showError(msg) {
+  const el = document.getElementById("err-banner");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 5000);
+}
+
+/* ── SCORE RING ── */
+function setScoreRing(score) {
+  const circumference = 2 * Math.PI * 34; // ≈ 213.6
+  const offset = circumference - (score / 100) * circumference;
+  const fill = document.getElementById("score-ring-fill");
+  fill.style.strokeDashoffset = offset;
+  const color = score >= 80 ? "#34d399" : score >= 50 ? "#f5c842" : "#fb7185";
+  fill.style.stroke = color;
+  document.getElementById("score-val").textContent = score;
+  document.getElementById("score-val").style.color = color;
+}
+
+/* ── RENDER FEEDBACK ── */
+function renderFeedback(fb, xpAwarded) {
+  lastFeedback = fb;
+  setScoreRing(Math.max(0, Math.min(100, fb.score || 0)));
+  document.getElementById("overall-feedback").textContent = fb.overall_feedback_bn || "";
+
+  const tag = document.getElementById("level-appropriate-tag");
+  if (fb.level_appropriate) {
+    tag.textContent = `✓ ${currentLevel} level-এর জন্য উপযুক্ত`;
+    tag.className = "level-tag ok";
+  } else {
+    tag.textContent = `⚠ ${currentLevel} level-এর তুলনায় ভিন্ন`;
+    tag.className = "level-tag warn";
+  }
+
+  document.getElementById("xp-earned-amount").textContent = `+${xpAwarded} XP`;
+
+  document.getElementById("corrected-text").textContent = fb.corrected_text || "";
+
+  const errList = document.getElementById("error-list");
+  if (!fb.errors || !fb.errors.length) {
+    errList.innerHTML = `<div class="no-errors">🎉 কোনো ভুল পাওয়া যায়নি! চমৎকার লিখেছেন।</div>`;
+  } else {
+    errList.innerHTML = fb.errors.map(e => `
+      <div class="error-item">
+        <div class="error-row">
+          <span class="error-wrong">${escapeHtml(e.original || "")}</span>
+          <span class="error-arrow">→</span>
+          <span class="error-right">${escapeHtml(e.correction || "")}</span>
+        </div>
+        <div class="error-explain">${escapeHtml(e.explanation_bn || "")}</div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("feedback-wrap").classList.add("show");
+  document.getElementById("feedback-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ── SUBMIT ── */
+document.getElementById("btn-submit").onclick = async () => {
+  const text = textarea.value.trim();
+  if (!text) { showError("আগে কিছু লিখুন।"); return; }
+  if (text.length > 3000) { showError("লেখা ৩০০০ অক্ষরের বেশি হতে পারবে না।"); return; }
+  if (text.length < 5) { showError("আরেকটু বড় করে লিখুন (কমপক্ষে ৫ অক্ষর)।"); return; }
+
+  const btn = document.getElementById("btn-submit");
+  btn.disabled = true;
+  document.getElementById("submit-icon").innerHTML = '<span class="spinner"></span>';
+  document.getElementById("submit-text").textContent = "Feedback আনা হচ্ছে...";
+  document.getElementById("feedback-wrap").classList.remove("show");
+
+  try {
+    const res = await fetch("https://us-central1-deutsch-lernen-bd.cloudfunctions.net/writingFeedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await auth.currentUser.getIdToken() },
+      body: JSON.stringify({ text, level: currentLevel }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Feedback পাওয়া যায়নি");
+    }
+
+    const xpAwarded = XP_REWARD[currentLevel] || 30;
+    renderFeedback(data, xpAwarded);
+
+    // Save to Firestore: writing submission + XP
+    await addDoc(collection(db, "writings"), {
+      uid: meUID,
+      level: currentLevel,
+      text,
+      correctedText: data.corrected_text || "",
+      score: data.score || 0,
+      errors: data.errors || [],
+      overallFeedback: data.overall_feedback_bn || "",
+      xpAwarded,
+      createdAt: serverTimestamp(),
+    });
+
+    await updateDoc(doc(db, "users", meUID), {
+      xp: increment(xpAwarded),
+      lastLogin: serverTimestamp(),
+    });
+
+    await loadHistory();
+
+  } catch (err) {
+    console.error(err);
+    showError("❌ " + (err.message || "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।") +
+      (err.message?.includes("fetch") ? " (Netlify function deploy করা আছে কিনা চেক করুন)" : ""));
+  } finally {
+    btn.disabled = false;
+    document.getElementById("submit-icon").textContent = "✨";
+    document.getElementById("submit-text").textContent = "Feedback পান";
+  }
+};
+
+/* ── WRITE AGAIN ── */
+document.getElementById("btn-write-again").onclick = () => {
+  textarea.value = "";
+  charCount.textContent = "0 / 3000 অক্ষর";
+  charCount.className = "char-count";
+  document.getElementById("feedback-wrap").classList.remove("show");
+  pickPrompt();
+  textarea.focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+/* ── HISTORY ── */
+function scoreColor(score) {
+  if (score >= 80) return { bg: "rgba(52,211,153,.15)", border: "rgba(52,211,153,.3)", color: "#34d399" };
+  if (score >= 50) return { bg: "rgba(245,200,66,.15)", border: "rgba(245,200,66,.3)", color: "#f5c842" };
+  return { bg: "rgba(251,113,133,.15)", border: "rgba(251,113,133,.3)", color: "#fb7185" };
+}
+
+async function loadHistory() {
+  const list = document.getElementById("history-list");
+  try {
+    const q = query(
+      collection(db, "writings"),
+      where("uid", "==", meUID),
+      orderBy("createdAt", "desc"),
+      limit(10)
+    );
+    const snap = await getDocs(q);
+
+    if (snap.empty) {
+      list.innerHTML = `<div class="no-data">এখনো কোনো লেখা জমা দেননি।</div>`;
+      return;
+    }
+
+    list.innerHTML = snap.docs.map(d => {
+      const w = d.data();
+      const date = w.createdAt?.toDate ? w.createdAt.toDate().toLocaleDateString("bn-BD") : "";
+      const sc = scoreColor(w.score || 0);
+      const snippet = (w.text || "").slice(0, 60) + ((w.text || "").length > 60 ? "..." : "");
+      return `
+        <div class="hist-row">
+          <div class="hist-score-badge" style="background:${sc.bg};border:1px solid ${sc.border};color:${sc.color};">${w.score || 0}</div>
+          <div class="hist-text">
+            <div class="hist-snippet">${escapeHtml(snippet)}</div>
+            <div class="hist-date">${date}</div>
+          </div>
+          <span class="hist-level-badge">${w.level || "A1"}</span>
+        </div>`;
+    }).join("");
+  } catch (err) {
+    console.warn("History load failed:", err);
+    list.innerHTML = `<div class="no-data">ইতিহাস লোড করা যায়নি।</div>`;
+  }
+}
+
+/* ── LOGOUT ── */
+document.getElementById("btn-logout").onclick = () =>
+  signOut(auth).then(() => location.href = "index.html");
+
+/* ── INIT ── */
+requireAuth(async user => {
+  meUID = user.uid;
+
+  const snap = await getDoc(doc(db, "users", user.uid));
+  const data = snap.exists() ? snap.data() : {};
+  if (!requirePlan(data)) return;
+  const name = data.displayName || user.displayName || "Lerner";
+  const photo = data.photoURL || user.photoURL || "";
+
+  document.getElementById("nav-name").textContent = name;
+  const nav = document.getElementById("nav-avatar");
+  if (photo) nav.innerHTML = `<img src="${photo}">`;
+  else nav.textContent = name[0].toUpperCase();
+
+  pickPrompt();
+  await loadHistory();
+});
+</script>
+
+
+<script type="module">
+import { renderUserMenu } from "/js/user-menu.js";
+function dlMirrorUserMenu(){
+  const nameEl = document.getElementById("nav-name");
+  const container = document.getElementById("user-menu-container");
+  const oldLogout = document.getElementById("btn-logout") || document.getElementById("btn-logout-top");
+  if(!nameEl || !container) return;
+  const name = (nameEl.textContent||"").trim();
+  if(!name || /\.\.\.|loading|\u09B2\u09CB\u09A1/i.test(name)) return;
+  const av = document.getElementById("nav-avatar");
+  const img = av ? av.querySelector("img") : null;
+  const photo = img ? img.getAttribute("src") : "";
+  renderUserMenu(container, {
+    name, photo, plan: "free",
+    onLogout: () => oldLogout && oldLogout.click(),
+  });
+}
+let dlTries = 0;
+const dlIv = setInterval(() => { dlMirrorUserMenu(); if(++dlTries > 30) clearInterval(dlIv); }, 250);
+</script>
+
+<script type="module">
+import { renderBottomNav } from "/js/bottom-nav.js";
+renderBottomNav();
+</script>
+<script src="/js/motion-system.js" defer></script>
+</body>
+</html>

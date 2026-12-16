@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "310285600287",
+    "project_id": "deutsch-lernen-bd",
+    "storage_bucket": "deutsch-lernen-bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:310285600287:android:e521a35bf20246cfc5b72a",
+        "android_client_info": {
+          "package_name": "com.deutsch.lernen"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "310285600287-ki9b8cg571mao4nrmn94rq2cjkdi3eam.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHFnBGuBJ9cd2ai6CSVfilHhQJ7CvUUU4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "310285600287-ki9b8cg571mao4nrmn94rq2cjkdi3eam.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
