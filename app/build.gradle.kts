@@ -1,3 +1,4 @@
+import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -7,7 +8,13 @@ plugins {
 // Optional release signing: create keystore.properties next to build.gradle.kts (never commit it) with
 // storeFile=..., storePassword=..., keyAlias=..., keyPassword=...   Without it, only debug builds are signed.
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = java.util.Properties().apply { if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) } }
+ val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.inputStream().use { input ->
+            this.load(input)
+        }
+    }
+}
 
 android {
     namespace = "com.deutsch.lernen"
